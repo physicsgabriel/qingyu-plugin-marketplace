@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Spec</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #666; --border: #e0e0e0; --accent: #2563eb; --code-bg: #f5f5f5; --table-stripe: #f9fafb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1a1a2e; --fg: #e0e0e0; --muted: #999; --border: #333; --accent: #60a5fa; --code-bg: #252540; --table-stripe: #1e1e35; }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--fg); max-width: 860px; margin: 0 auto; padding: 24px 20px; line-height: 1.7; font-size: 15px; }
+  h1 { font-size: 1.8em; margin: 0.8em 0 0.4em; border-bottom: 2px solid var(--accent); padding-bottom: 0.3em; }
+  h2 { font-size: 1.4em; margin: 1.5em 0 0.5em; color: var(--accent); }
+  h3 { font-size: 1.15em; margin: 1.2em 0 0.4em; }
+  h4 { font-size: 1em; margin: 1em 0 0.3em; color: var(--muted); }
+  p { margin: 0.6em 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; font-size: 0.88em; background: var(--code-bg); padding: 2px 6px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; overflow-x: auto; line-height: 1.5; }
+  pre code { background: none; padding: 0; font-size: 0.85em; }
+  blockquote { border-left: 4px solid var(--accent); margin: 1em 0; padding: 0.5em 1em; background: var(--code-bg); border-radius: 0 6px 6px 0; }
+  blockquote p { margin: 0.3em 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 0.92em; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: var(--code-bg); font-weight: 600; }
+  tr:nth-child(even) { background: var(--table-stripe); }
+  ul, ol { padding-left: 1.5em; margin: 0.5em 0; }
+  li { margin: 0.25em 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+  strong { color: var(--fg); }
+  .md-source { display: none; }
+
+  /* Auto-refresh indicator */
+  .refresh-badge { position: fixed; top: 10px; right: 10px; font-size: 11px; color: var(--muted); background: var(--code-bg); padding: 3px 8px; border-radius: 4px; opacity: 0.7; }
+</style>
+</head>
+<body>
+<div class="refresh-badge">auto-rendered from markdown</div>
+<div id="rendered"></div>
+<pre class="md-source" id="md-source">
+%%MD_CONTENT%%
+</pre>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+(function() {
+  var src = document.getElementById('md-source').textContent;
+  // Trim leading/trailing whitespace from embedding
+  src = src.replace(/^\n/, '').replace(/\n$/, '');
+  document.getElementById('rendered').innerHTML = marked.parse(src);
+})();
+</script>
+</body>
+</html>

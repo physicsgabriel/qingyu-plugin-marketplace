@@ -1,0 +1,15 @@
+{
+  "name": "qingyu-plugin",
+  "description": "青语插件市场 — 中文 AI 编码工作流技能集",
+  "owner": {
+    "name": "physicsgabriel"
+  },
+  "plugins": [
+    {
+      "name": "superpowers-q",
+      "source": "./plugins/superpowers-q",
+      "description": "Superpowers 中文版 — 增强 AI 编码代理的工作流技能集",
+      "version": "1.0.0"
+    }
+  ]
+}
