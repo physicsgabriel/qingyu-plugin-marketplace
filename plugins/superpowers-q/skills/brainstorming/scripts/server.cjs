@@ -169,10 +169,40 @@ function getScreenAtIndex(index) {
   return { index: clamped, total: screens.length, path: screens[clamped].path };
 }
 
+// ========== Basic Auth ==========
+
+const AUTH_USER = process.env.BRAINSTORM_AUTH_USER || 'admin';
+const AUTH_PASS = process.env.BRAINSTORM_AUTH_PASS || '123@com';
+const AUTH_ENABLED = process.env.BRAINSTORM_AUTH_ENABLED !== 'false'; // enabled by default
+
+function checkAuth(req, res) {
+  if (!AUTH_ENABLED) return true;
+  const authHeader = req.headers['authorization'];
+  if (!authHeader || !authHeader.startsWith('Basic ')) {
+    res.writeHead(401, {
+      'WWW-Authenticate': 'Basic realm="Brainstorm Companion"',
+      'Content-Type': 'text/plain'
+    });
+    res.end('Authentication required');
+    return false;
+  }
+  const decoded = Buffer.from(authHeader.slice(6), 'base64').toString();
+  const [user, ...passParts] = decoded.split(':');
+  const pass = passParts.join(':'); // password may contain ':'
+  if (user === AUTH_USER && pass === AUTH_PASS) return true;
+  res.writeHead(401, {
+    'WWW-Authenticate': 'Basic realm="Brainstorm Companion"',
+    'Content-Type': 'text/plain'
+  });
+  res.end('Invalid credentials');
+  return false;
+}
+
 // ========== HTTP Request Handler ==========
 
 function handleRequest(req, res) {
   touchActivity();
+  if (!checkAuth(req, res)) return;
   if (req.method !== 'GET') { res.writeHead(405); res.end(); return; }
 
   const p = req.url.split('?')[0]; // pathname without query string
@@ -250,6 +280,8 @@ function serveAgentStatic(relPath, res) {
 const clients = new Set();
 
 function handleUpgrade(req, socket) {
+  // Note: browsers don't send Basic Auth headers on WebSocket upgrade.
+  // HTTP auth on page load is sufficient — if user loaded the page, they authenticated.
   const key = req.headers['sec-websocket-key'];
   if (!key) { socket.destroy(); return; }
 

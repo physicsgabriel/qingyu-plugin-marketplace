@@ -343,7 +343,7 @@ scripts/render-md.sh <markdown-file> <screen-dir> [output-name]
 
 示例：
 ```bash
-scripts/render-md.sh docs/superpowers/specs/my-design.md $SCREEN_DIR spec-preview
+scripts/render-md.sh docs/superpowers/specs/my-design-draft.md $SCREEN_DIR spec-preview
 ```
 
 这会将 markdown 内容嵌入 `scripts/md-template.html`（一个带有 marked.js 客户端渲染的样式化模板）并将结果写入 `screen_dir`。可视化伴侣会自动提供它。

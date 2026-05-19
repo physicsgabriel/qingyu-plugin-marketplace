@@ -15,8 +15,9 @@ description: 当你有规格说明或需求文档需要规划多步骤任务时�
 
 **上下文：** 应在专用 worktree 中运行（由 brainstorming 技能创建）。
 
-**计划保存到：** `docs/superpowers/plans/YYYY-MM-DD-<功能名>.md`
+**计划保存到：** `docs/superpowers/plans/YYYY-MM-DD-<功能名>.html`
 - （用户对计划位置的偏好覆盖此默认值）
+- **必须**同时将 HTML 推送到 `~/.superpowers/brainstorm/content/` 以在 52356 端口供用户浏览器审查
 
 ## 范围检查
 
@@ -135,7 +136,7 @@ git commit -m "feat: add specific feature"
 
 保存计划后，提供执行选择：
 
-**"计划已完成并保存到 `docs/superpowers/plans/<文件名>.md`。两种执行方式：**
+**"计划已完成并保存到 `docs/superpowers/plans/<文件名>.html`，已推送到浏览器 http://<host>:52356 供审查。两种执行方式：**
 
 **1. 子代理驱动（推荐）** - 我为每个任务分派新的子代理，任务间审查，快速迭代
 

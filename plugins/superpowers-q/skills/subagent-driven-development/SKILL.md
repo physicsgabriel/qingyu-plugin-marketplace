@@ -128,7 +128,7 @@ digraph process {
 ```
 你：我正在使用子代理驱动开发来执行这个计划。
 
-[读取计划文件一次：docs/superpowers/plans/feature-plan.md]
+[读取计划文件一次：docs/superpowers/plans/feature-plan.html]
 [提取所有 5 个任务的完整文本和上下文]
 [创建 TodoWrite 包含所有任务]
 
